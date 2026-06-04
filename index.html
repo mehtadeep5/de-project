@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CineFlow - TMDB Movies</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="CineFlow home">
+      <span class="brand-mark">▶</span>
+      <span>CineFlow</span>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <button class="nav-link active" data-nav="home">Home</button>
+      <button class="nav-link" data-nav="popular">Popular</button>
+      <button class="nav-link" data-nav="top_rated">Top Rated</button>
+      <button class="nav-link" data-nav="upcoming">Upcoming</button>
+      <button class="nav-link" data-nav="watchlist">Watchlist <span id="watchlistCount">0</span></button>
+    </nav>
+    <label class="search-box" for="searchInput">
+      <span>⌕</span>
+      <input id="searchInput" type="search" placeholder="Search movies..." autocomplete="off" />
+    </label>
+    <button class="icon-btn" id="themeToggle" title="Toggle theme">☾</button>
+    <button class="primary-btn" id="surpriseMeBtn">Surprise Me</button>
+  </header>
+
+  <main>
+    <section class="hero" id="heroSection">
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <p class="eyebrow">Featured from TMDB</p>
+        <h1 id="heroTitle">Loading...</h1>
+        <p id="heroDescription">Movies are loaded live from TMDB API. No database required.</p>
+        <div class="hero-actions">
+          <button class="primary-btn large" id="heroOpenBtn">View Details</button>
+          <button class="ghost-btn" id="heroWatchlistBtn">+ Watchlist</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="toolbar">
+      <div>
+        <h2 id="viewTitle">Trending Movies</h2>
+        <p id="resultCount">Loading movies...</p>
+      </div>
+      <div class="filter-pills" id="categoryPills" aria-label="Genre filters"></div>
+    </section>
+
+    <section class="content-layout">
+      <aside class="filter-card">
+        <h3>Filters</h3>
+        <div class="filter-block">
+          <label>Language</label>
+          <input type="hidden" id="languageSelect" value="en" />
+          <div class="custom-select" data-select="languageSelect">
+            <button type="button" class="select-btn" aria-haspopup="listbox" aria-expanded="false">
+              <span>English</span>
+              <b>⌄</b>
+            </button>
+            <div class="select-menu" role="listbox">
+              <button type="button" class="select-option" data-value="">All Languages</button>
+              <button type="button" class="select-option active" data-value="en">English</button>
+              <button type="button" class="select-option" data-value="hi">Hindi</button>
+              <button type="button" class="select-option" data-value="es">Spanish</button>
+              <button type="button" class="select-option" data-value="ko">Korean</button>
+              <button type="button" class="select-option" data-value="ja">Japanese</button>
+            </div>
+          </div>
+        </div>
+        <div class="filter-block">
+          <label>Movie List</label>
+          <input type="hidden" id="sortSelect" value="trending" />
+          <div class="custom-select" data-select="sortSelect">
+            <button type="button" class="select-btn" aria-haspopup="listbox" aria-expanded="false">
+              <span>Trending</span>
+              <b>⌄</b>
+            </button>
+            <div class="select-menu" role="listbox">
+              <button type="button" class="select-option active" data-value="trending">Trending</button>
+              <button type="button" class="select-option" data-value="popular">Popular</button>
+              <button type="button" class="select-option" data-value="top_rated">Top Rated</button>
+              <button type="button" class="select-option" data-value="upcoming">Upcoming</button>
+              <button type="button" class="select-option" data-value="now_playing">Now Playing</button>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <section>
+        <div class="movie-grid" id="movieGrid" aria-live="polite"></div>
+        <div style="text-align:center;margin-top:28px">
+          <button class="primary-btn large" id="loadMoreBtn">Load More Movies</button>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <div class="modal" id="movieModal" aria-hidden="true">
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-label="Movie details">
+      <button class="modal-close" id="closeModal">×</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="modal" id="swipeModal" aria-hidden="true">
+    <div class="match-panel" role="dialog" aria-modal="true" aria-label="Quick movie match">
+      <button class="modal-close" id="closeSwipeModal">×</button>
+      <h2>Quick Match</h2>
+      <div id="swipeCardContainer"></div>
+      <div class="swipe-actions">
+        <button class="round-btn pass" id="passBtn">✕</button>
+        <button class="round-btn like" id="likeBtn">♥</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
